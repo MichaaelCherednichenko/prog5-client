@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Astronaut Registry</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand bg-primary" data-bs-theme="dark">
+      <div class="container">
+        <span class="navbar-brand">Astronaut Registry</span>
+        <ul class="navbar-nav ms-auto flex-row gap-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#search" data-section="search-section">Search</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#add" data-section="add-section">Add</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <section id="search-section" class="app-panel">
+        <div class="mb-4">
+          <p class="eyebrow">Mission personnel</p>
+          <h1>Search astronauts</h1>
+          <p class="text-body-secondary">Search the Spring Boot database without reloading this page.</p>
+        </div>
+
+        <form id="search-form" class="row g-3 align-items-end">
+          <div class="col-md-9">
+            <label for="search-name" class="form-label">Name</label>
+            <input id="search-name" name="name" class="form-control" minlength="1" required>
+          </div>
+          <div class="col-md-3 d-grid">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+
+        <div id="search-message" class="mt-4" role="status"></div>
+        <div id="results-wrapper" class="table-responsive mt-4" style="display: none">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Birth date</th>
+                <th>Specialization</th>
+                <th>Missions</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="search-results"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="add-section" class="app-panel" style="display: none">
+        <div class="mb-4">
+          <p class="eyebrow">New personnel record</p>
+          <h1>Add an astronaut</h1>
+        </div>
+
+        <form id="add-form" class="row g-3">
+          <div class="col-md-8">
+            <label for="full-name" class="form-label">Full name</label>
+            <input id="full-name" name="fullName" class="form-control" minlength="3" maxlength="100" required>
+          </div>
+          <div class="col-md-4">
+            <label for="birth-date" class="form-label">Birth date</label>
+            <input id="birth-date" name="birthDate" type="date" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="missions-completed" class="form-label">Missions completed</label>
+            <input id="missions-completed" name="missionsCompleted" type="number" min="0" value="0" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="salary" class="form-label">Salary</label>
+            <input id="salary" name="salary" type="number" min="0" step="0.01" value="0" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="specialization" class="form-label">Specialization</label>
+            <select id="specialization" name="specialization" class="form-select" required>
+              <option value="Pilot">Pilot</option>
+              <option value="Engineer">Engineer</option>
+              <option value="Scientist">Scientist</option>
+              <option value="Commander">Commander</option>
+              <option value="Doctor">Doctor</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input id="active" name="active" type="checkbox" class="form-check-input" checked>
+              <label for="active" class="form-check-label">Currently active</label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Add astronaut</button>
+          </div>
+        </form>
+
+        <div id="add-message" class="mt-4" role="status"></div>
+      </section>
+    </main>
+  </body>
+</html>
