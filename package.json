@@ -2,6 +2,10 @@
     "name": "prog5-client",
     "version": "0.1.0",
     "description": "Separate frontend client for the Programming 5 astronaut API",
+    "repository": {
+        "type": "git",
+        "url": "https://gitlab.com/kdg-ti/programming-5/projects-25-26/acs201/michael.cherednichenko/Client.git"
+    },
     "private": true,
     "license": "MIT",
     "author": "Michael Cherednichenko",
